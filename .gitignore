@@ -1,0 +1,32 @@
+# Dependencies & package caches
+node_modules/
+npm-debug.log*
+
+# Remotion / Vite / Webpack build & render outputs
+out/
+dist/
+.remotion/
+.cache/
+*.remotion-in-progress
+*.tsbuildinfo
+
+# Generated frame contact sheets & diagnostic screenshots (rebuilt via npm run scene-sheets)
+public/frames/
+
+# Oversized ungraded raw footage & local raw capture dumps
+src/motion-background-video/
+src/NextRep screenrecordings and screenshots/
+
+# Temporary media processing artifacts
+public/sfx/.tmp-*
+public/clips/*.tmp*
+
+# Environment & secrets (never commit API keys such as ELEVENLABS_API_KEY)
+.env
+.env.*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log

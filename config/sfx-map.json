@@ -1,0 +1,87 @@
+{
+  "whoosh": {
+    "file": "sfx/cc0-whoosh-soft.wav",
+    "peakAtSec": 0.222,
+    "volume": 0.54
+  },
+  "whoosh-medium": {
+    "file": "sfx/cc0-whoosh-medium.wav",
+    "peakAtSec": 0.212,
+    "volume": 0.58
+  },
+  "whoosh-fast": {
+    "file": "sfx/cc0-whoosh-fast.wav",
+    "peakAtSec": 0.095,
+    "volume": 0.52
+  },
+  "tap": {
+    "file": "sfx/cc0-tap-soft.wav",
+    "peakAtSec": 0.003,
+    "volume": 0.48
+  },
+  "click": {
+    "file": "sfx/kenney-click-002.wav",
+    "peakAtSec": 0.0,
+    "volume": 0.4
+  },
+  "toggle": {
+    "file": "sfx/kenney-toggle-001.wav",
+    "peakAtSec": 0.007,
+    "volume": 0.28
+  },
+  "pop": {
+    "file": "sfx/cc0-pop-in.wav",
+    "peakAtSec": 0.004,
+    "volume": 0.34
+  },
+  "impact": {
+    "file": "sfx/cc0-impact-deep.wav",
+    "peakAtSec": 0.009,
+    "volume": 0.26
+  },
+  "boom": {
+    "file": "sfx/cc0-boom-soft.wav",
+    "peakAtSec": 0.077,
+    "volume": 0.3
+  },
+  "riser": {
+    "file": "sfx/cc0-riser-soft.wav",
+    "peakAtSec": 0.989,
+    "volume": 0.5
+  },
+  "chart": {
+    "file": "sfx/strength-milestone-ticks.wav",
+    "peakAtSec": 0.258,
+    "volume": 0.54
+  },
+  "countup": {
+    "file": "sfx/cc0-countup-short.wav",
+    "peakAtSec": 0.303,
+    "volume": 0.5
+  },
+  "shimmer": {
+    "file": "sfx/cc0-success-soft.wav",
+    "peakAtSec": 0.154,
+    "volume": 0.23
+  },
+  "glass": {
+    "file": "sfx/kenney-glass-004.wav",
+    "peakAtSec": 0.0,
+    "volume": 0.42
+  },
+  "sting": {
+    "file": "sfx/cc0-sting-minimal.wav",
+    "peakAtSec": 0.102,
+    "volume": 0.4
+  },
+  "chime": {
+    "file": "sfx/cc0-sting-bright.wav",
+    "peakAtSec": 0.138,
+    "volume": 0.46
+  },
+  "themes-transition": {
+    "file": "sfx/themes-air-swell.wav",
+    "peakAtSec": 0.387,
+    "volume": 0.52
+  }
+}
