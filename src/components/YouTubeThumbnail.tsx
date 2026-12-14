@@ -115,11 +115,16 @@ const ThumbnailBackdrop: React.FC<{
   );
 };
 
-const BrandLockup: React.FC<{ centered?: boolean }> = ({ centered = false }) => {
+const BrandLockup: React.FC<{ centered?: boolean; compact?: boolean }> = ({
+  centered = false,
+  compact = false,
+}) => {
   const {
     colors: { accent, text },
     fonts: { heading },
   } = launchConfig.brand;
+
+  const badgeSize = compact ? 46 : 58;
 
   return (
     <div
@@ -127,14 +132,14 @@ const BrandLockup: React.FC<{ centered?: boolean }> = ({ centered = false }) => 
         display: "flex",
         alignItems: "center",
         justifyContent: centered ? "center" : "flex-start",
-        gap: 14,
+        gap: compact ? 11 : 14,
       }}
     >
       <div
         style={{
-          width: 58,
-          height: 58,
-          borderRadius: 15,
+          width: badgeSize,
+          height: badgeSize,
+          borderRadius: compact ? 12 : 15,
           background: "rgba(16, 24, 20, 0.88)",
           border: "1px solid rgba(53, 214, 154, 0.34)",
           boxShadow:
@@ -142,7 +147,7 @@ const BrandLockup: React.FC<{ centered?: boolean }> = ({ centered = false }) => 
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          padding: 7,
+          padding: compact ? 6 : 7,
         }}
       >
         <Img
@@ -161,7 +166,7 @@ const BrandLockup: React.FC<{ centered?: boolean }> = ({ centered = false }) => 
         <span
           style={{
             fontFamily: heading,
-            fontSize: 23,
+            fontSize: compact ? 19 : 23,
             fontWeight: 800,
             letterSpacing: "0.14em",
             color: text,
@@ -172,7 +177,7 @@ const BrandLockup: React.FC<{ centered?: boolean }> = ({ centered = false }) => 
         </span>
         <span
           style={{
-            fontSize: 13,
+            fontSize: compact ? 11 : 13,
             fontWeight: 700,
             letterSpacing: "0.1em",
             textTransform: "uppercase",
@@ -529,6 +534,163 @@ const VerticalThumbnailCanvas: React.FC = () => {
   );
 };
 
+const FeatureGraphicCanvas: React.FC = () => {
+  const {
+    colors: { background, accent, text, muted },
+    fonts: { heading, body },
+  } = launchConfig.brand;
+
+  const chips = ["Muscle Heatmap", "1RM Analytics", "Rest Timer"];
+
+  return (
+    <AbsoluteFill
+      style={{
+        backgroundColor: background,
+        overflow: "hidden",
+        fontFamily: body,
+      }}
+    >
+      <ThumbnailBackdrop
+        scrim="linear-gradient(96deg, rgba(3, 8, 6, 0.94) 0%, rgba(4, 10, 7, 0.82) 44%, rgba(4, 10, 7, 0.24) 76%, rgba(3, 7, 5, 0.56) 100%)"
+        glowPosition="74% 50%"
+      />
+
+      {/* Left Column — Compact 1024x500 Hierarchy */}
+      <div
+        style={{
+          position: "absolute",
+          left: 48,
+          top: 38,
+          bottom: 36,
+          width: 432,
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "space-between",
+          zIndex: 10,
+        }}
+      >
+        <BrandLockup compact />
+
+        <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+          <h1
+            style={{
+              margin: 0,
+              fontFamily: heading,
+              fontSize: 68,
+              fontWeight: 800,
+              lineHeight: 0.95,
+              letterSpacing: "-0.04em",
+              color: text,
+              textShadow: "0 10px 28px rgba(0, 0, 0, 0.78)",
+            }}
+          >
+            Train With
+            <br />
+            <span
+              style={{
+                color: accent,
+                textShadow: "0 0 30px rgba(53, 214, 154, 0.42)",
+              }}
+            >
+              Intention.
+            </span>
+          </h1>
+
+          <p
+            style={{
+              margin: 0,
+              fontSize: 19,
+              fontWeight: 500,
+              lineHeight: 1.32,
+              color: "#D3DDD8",
+              maxWidth: 410,
+            }}
+          >
+            Log sets fast, visualize every muscle trained, and watch your strength climb.
+          </p>
+
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+            {chips.map((label) => (
+              <div
+                key={label}
+                style={{
+                  padding: "7px 13px",
+                  borderRadius: 999,
+                  background: "rgba(18, 28, 23, 0.86)",
+                  border: "1px solid rgba(53, 214, 154, 0.36)",
+                  color: "#E8F7F0",
+                  fontSize: 13,
+                  fontWeight: 600,
+                  letterSpacing: "-0.01em",
+                  boxShadow: "0 6px 14px rgba(0,0,0,0.45)",
+                }}
+              >
+                {label}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <span
+          style={{
+            fontSize: 14,
+            fontWeight: 600,
+            color: muted,
+            letterSpacing: "0.01em",
+            whiteSpace: "nowrap",
+          }}
+        >
+          4 Signature Themes · 3D Form Demos · Share Cards
+        </span>
+      </div>
+
+      {/* Right Column — 3-Phone Fanned Showcase sized cleanly for 500px height */}
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          perspective: "1400px",
+          pointerEvents: "none",
+        }}
+      >
+        <PhoneFrameCard
+          src="thumb-home.jpg"
+          width={172}
+          style={{
+            left: 508,
+            top: 64,
+            zIndex: 2,
+            transform: "rotateZ(-8.5deg) rotateY(16deg)",
+            filter: "brightness(0.9)",
+          }}
+        />
+        <PhoneFrameCard
+          src="thumb-strength.jpg"
+          width={176}
+          style={{
+            left: 786,
+            top: 56,
+            zIndex: 3,
+            transform: "rotateZ(8deg) rotateY(-15deg)",
+            filter: "brightness(0.94)",
+          }}
+        />
+        <PhoneFrameCard
+          src="thumb-heatmap.jpg"
+          width={196}
+          highlighted
+          style={{
+            left: 638,
+            top: 30,
+            zIndex: 5,
+            transform: "rotateZ(-1.5deg)",
+          }}
+        />
+      </div>
+    </AbsoluteFill>
+  );
+};
+
 export const YouTubeThumbnail: React.FC = () => {
   return (
     <FontProvider>
@@ -541,6 +703,14 @@ export const VerticalThumbnail: React.FC = () => {
   return (
     <FontProvider>
       <VerticalThumbnailCanvas />
+    </FontProvider>
+  );
+};
+
+export const PlayFeatureGraphic: React.FC = () => {
+  return (
+    <FontProvider>
+      <FeatureGraphicCanvas />
     </FontProvider>
   );
 };

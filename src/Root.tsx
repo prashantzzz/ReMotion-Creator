@@ -6,6 +6,7 @@ import {
 import { FPS, getTotalDurationInFrames } from "@/config/launchConfig";
 import video from "@/config/video.json";
 import {
+  PlayFeatureGraphic,
   VerticalThumbnail,
   YouTubeThumbnail,
 } from "@/components/YouTubeThumbnail";
@@ -56,6 +57,12 @@ export const RemotionRoot: React.FC = () => {
         component={VerticalThumbnail}
         width={1080}
         height={1920}
+      />
+      <Still
+        id="PlayFeatureGraphic"
+        component={PlayFeatureGraphic}
+        width={1024}
+        height={500}
       />
     </>
   );
